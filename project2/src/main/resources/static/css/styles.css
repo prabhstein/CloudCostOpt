@@ -1,0 +1,127 @@
+:root {
+    --bg: #f3f8f8;
+    --card: #ffffff;
+    --text: #112233;
+    --accent: #0f766e;
+    --accent-alt: #155e75;
+    --muted: #5f7285;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Manrope", "Segoe UI", sans-serif;
+    color: var(--text);
+    background: radial-gradient(circle at 10% 20%, #d9f5f1 0%, #f3f8f8 45%, #eef6ff 100%);
+}
+
+.page-wrap {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.card {
+    width: 100%;
+    max-width: 420px;
+    background: var(--card);
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 15px 40px rgba(12, 34, 56, 0.12);
+}
+
+h1 {
+    margin: 0 0 10px;
+    font-size: 1.5rem;
+}
+
+.subtitle {
+    margin: 0 0 24px;
+    color: var(--muted);
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+input {
+    width: 100%;
+    margin-bottom: 14px;
+    padding: 11px 12px;
+    border: 1px solid #c8d5e2;
+    border-radius: 10px;
+    font-size: 0.98rem;
+}
+
+button,
+.btn-link {
+    display: inline-block;
+    width: 100%;
+    text-align: center;
+    padding: 11px 14px;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+button {
+    background: linear-gradient(110deg, var(--accent), var(--accent-alt));
+    color: #fff;
+    margin-bottom: 12px;
+}
+
+.btn-link {
+    border: 1px solid #b7cde1;
+    color: var(--text);
+    background: #fff;
+    margin-bottom: 12px;
+}
+
+.footnote {
+    font-size: 0.92rem;
+    text-align: center;
+    color: var(--muted);
+}
+
+.footnote a {
+    color: var(--accent-alt);
+    text-decoration: none;
+}
+
+.alert {
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 14px;
+    font-size: 0.92rem;
+}
+
+.alert-error {
+    background: #fff1f2;
+    color: #9f1239;
+}
+
+.alert-success {
+    background: #ecfdf3;
+    color: #166534;
+}
+
+.dashboard {
+    max-width: 650px;
+    text-align: left;
+}
+
+@media (max-width: 600px) {
+    .card {
+        padding: 22px;
+    }
+}

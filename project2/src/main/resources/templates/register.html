@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | Modern Auth App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="page-wrap">
+    <div class="card">
+        <h1>Create account</h1>
+        <p class="subtitle">Register with basic details and start using the app.</p>
+
+        <div th:if="${registrationError}" class="alert alert-error" th:text="${registrationError}"></div>
+
+        <form th:action="@{/register}" th:object="${registrationRequest}" method="post">
+            <label for="name">Full Name</label>
+            <input id="name" type="text" th:field="*{name}" placeholder="John Doe" required>
+            <div th:if="${#fields.hasErrors('name')}" class="alert alert-error" th:errors="*{name}"></div>
+
+            <label for="username">Username</label>
+            <input id="username" type="text" th:field="*{username}" placeholder="john.doe@email.com" required>
+            <div th:if="${#fields.hasErrors('username')}" class="alert alert-error" th:errors="*{username}"></div>
+
+            <label for="password">Password</label>
+            <input id="password" type="password" th:field="*{password}" placeholder="Minimum 8 characters" required>
+            <div th:if="${#fields.hasErrors('password')}" class="alert alert-error" th:errors="*{password}"></div>
+
+            <button type="submit">Register</button>
+        </form>
+
+        <p class="footnote">Already registered? <a th:href="@{/login}">Go to login</a></p>
+    </div>
+</div>
+</body>
+</html>

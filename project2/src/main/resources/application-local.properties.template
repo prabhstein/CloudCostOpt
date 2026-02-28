@@ -1,0 +1,10 @@
+# Local profile overrides for Google OAuth.
+# 1) Copy this file to application-local.properties
+# 2) Fill your real Google OAuth client values
+# 3) Run: mvn spring-boot:run -Dspring-boot.run.profiles=local
+
+spring.security.oauth2.client.registration.google.client-id=your-google-client-id.apps.googleusercontent.com
+spring.security.oauth2.client.registration.google.client-secret=your-google-client-secret
+
+# Optional: useful while debugging local auth flow
+logging.level.org.springframework.security=INFO
